@@ -1889,7 +1889,10 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
               <div class="lg:col-span-5 p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
-                <h4 class="text-sm font-bold text-slate-900">4.2.3 Integration Payload &amp; Rule Controls</h4>
+                <div>
+                  <h4 class="text-sm font-bold text-slate-900">4.2.3 Integration Payload &amp; Rule Controls</h4>
+                  <p class="text-xs text-slate-500 mt-0.5">Change temperature or humidity to update the Live IoT Dashboard immediately.</p>
+                </div>
 
                 <div>
                   <label for="t4-intTempInput" class="block text-xs font-semibold text-slate-700 mb-1">
@@ -1903,6 +1906,7 @@
                     value="31"
                     class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm font-mono"
                   />
+                  <span id="t4-intTempRuleHint" class="block text-[11px] font-mono text-slate-500 mt-1">Trigger: &gt; 30°C</span>
                 </div>
 
                 <div>
@@ -1917,20 +1921,13 @@
                     value="68"
                     class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm font-mono"
                   />
+                  <span id="t4-intHumRuleHint" class="block text-[11px] font-mono text-slate-500 mt-1">Trigger: &lt; 30% or &gt; 60%</span>
                 </div>
 
                 <label class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-700 cursor-pointer">
                   <input id="t4-intAutoRuleChk" type="checkbox" checked class="w-4 h-4 rounded accent-brand-600" />
-                  <span>Auto-trigger Fan when Temp &ge; 30°C (App Rule)</span>
+                  <span>Auto-trigger Actuator (Temp &gt; 30°C or Hum &lt; 30% / &gt; 60%)</span>
                 </label>
-
-                <button
-                  id="t4-pushTelemetryBtn"
-                  type="button"
-                  class="w-full px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold transition"
-                >
-                  Publish Telemetry to Integration Hub
-                </button>
               </div>
 
               <div class="lg:col-span-7 rounded-2xl bg-slate-900 text-white p-5 space-y-4 border border-slate-800">
@@ -1940,7 +1937,7 @@
                     <h4 class="text-sm font-bold text-white">Smart Lab Environment &amp; Control Panel</h4>
                   </div>
                   <span id="t4-dashAlertBadge" class="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">
-                    ALERT: HIGH TEMP
+                    ALERT: THRESHOLD TRIGGERED
                   </span>
                 </div>
 
@@ -1948,173 +1945,31 @@
                   <div class="p-3.5 rounded-xl bg-slate-800 border border-slate-700">
                     <p class="text-[11px] font-mono text-slate-400">TEMPERATURE</p>
                     <p id="t4-dashTempVal" class="text-xl font-extrabold text-amber-300 mt-1">31°C</p>
+                    <p id="t4-dashTempRuleStatus" class="text-[11px] font-mono text-rose-300 mt-0.5">&gt; 30°C (Triggered)</p>
                   </div>
 
                   <div class="p-3.5 rounded-xl bg-slate-800 border border-slate-700">
                     <p class="text-[11px] font-mono text-slate-400">HUMIDITY</p>
                     <p id="t4-dashHumVal" class="text-xl font-extrabold text-sky-300 mt-1">68%</p>
+                    <p id="t4-dashHumRuleStatus" class="text-[11px] font-mono text-rose-300 mt-0.5">&gt; 60% (Triggered)</p>
                   </div>
 
                   <div class="p-3.5 rounded-xl bg-slate-800 border border-slate-700 flex flex-col justify-between">
                     <div>
-                      <p class="text-[11px] font-mono text-slate-400">EXHAUST FAN</p>
-                      <p id="t4-dashFanVal" class="text-sm font-extrabold text-emerald-300 mt-1">ON (Active)</p>
+                      <p class="text-[11px] font-mono text-slate-400">HVAC / DEHUMIDIFIER ACTUATOR</p>
+                      <p id="t4-dashFanVal" class="text-sm font-extrabold text-emerald-300 mt-1">ON (Triggered)</p>
                     </div>
                     <button
                       id="t4-toggleFanBtn"
                       type="button"
                       class="mt-2 px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-[11px] font-mono font-bold text-white transition"
                     >
-                      Toggle Fan Command
+                      Override Actuator
                     </button>
                   </div>
                 </div>
 
                 <div id="t4-intEventStream" class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-emerald-300 leading-relaxed whitespace-pre-line min-h-[104px]"></div>
-              </div>
-            </div>
-
-            <div class="pt-5 border-t border-slate-200 space-y-4">
-              <div>
-                <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold mb-1">
-                  Interactive Lab 4.2B • Smart Home Proximity LED &amp; Buzzer Lab
-                </span>
-                <h4 class="text-base sm:text-lg font-bold text-slate-900">Smart Home Nearby Person Distance Trigger (LED &amp; Alarm Buzzer)</h4>
-                <p class="text-xs sm:text-sm text-slate-600">
-                  Set the <strong>Trigger Distance (m)</strong> around the house and adjust the <strong>Person Distance (m)</strong> to see how the integrated smart home system automatically triggers the <strong>LED</strong> and <strong>Buzzer/Alarm</strong>.
-                </p>
-              </div>
-
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                <div class="space-y-2">
-                  <div class="flex items-center justify-between">
-                    <label for="t4-proximityThresholdRange" class="text-xs font-bold uppercase text-slate-700">Setting Distance (Zone)</label>
-                    <span id="t4-proximityThresholdLabel" class="font-mono text-xs sm:text-sm font-extrabold text-indigo-700">8.0 m</span>
-                  </div>
-                  <input
-                    id="t4-proximityThresholdRange"
-                    type="range"
-                    min="2"
-                    max="20"
-                    step="1"
-                    value="8"
-                    class="w-full accent-indigo-600"
-                  />
-                  <div class="flex items-center justify-between gap-2 text-[11px] text-slate-500">
-                    <span>Trigger if person &le; setting</span>
-                    <input
-                      id="t4-proximityThresholdNum"
-                      type="number"
-                      min="1"
-                      max="50"
-                      value="8"
-                      class="w-20 px-2 py-1 rounded-lg bg-white border border-slate-300 font-mono text-xs text-slate-800"
-                    />
-                  </div>
-                </div>
-
-                <div class="space-y-2">
-                  <div class="flex items-center justify-between">
-                    <label for="t4-personDistanceRange" class="text-xs font-bold uppercase text-slate-700">Person Distance from House</label>
-                    <span id="t4-personDistanceLabel" class="font-mono text-xs sm:text-sm font-extrabold text-brand-700">14.0 m</span>
-                  </div>
-                  <input
-                    id="t4-personDistanceRange"
-                    type="range"
-                    min="0"
-                    max="25"
-                    step="1"
-                    value="14"
-                    class="w-full accent-brand-600"
-                  />
-                  <div class="flex items-center justify-between gap-2 text-[11px] text-slate-500">
-                    <span>0m = At Front Gate / Porch</span>
-                    <input
-                      id="t4-personDistanceNum"
-                      type="number"
-                      min="0"
-                      max="100"
-                      value="14"
-                      class="w-20 px-2 py-1 rounded-lg bg-white border border-slate-300 font-mono text-xs text-slate-800"
-                    />
-                  </div>
-                </div>
-
-                <div class="space-y-2">
-                  <label for="t4-proximityActuatorMode" class="block text-xs font-bold uppercase text-slate-700">Trigger Action Mode</label>
-                  <select
-                    id="t4-proximityActuatorMode"
-                    class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-medium text-slate-800"
-                  >
-                    <option value="both" selected>Trigger Both LED &amp; Buzzer Alarm</option>
-                    <option value="led">Trigger Porch LED Only (Welcome/Light)</option>
-                    <option value="buzzer">Trigger Buzzer Alarm Only (Security)</option>
-                  </select>
-                  <p id="t4-proximityZoneStatusPill" class="text-[11px] font-mono font-bold text-emerald-700">
-                    ZONE: OUTSIDE (SAFE)
-                  </p>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-                <div class="lg:col-span-7 rounded-2xl bg-slate-950 border border-slate-800 p-3">
-                  <svg viewBox="0 0 560 156" class="w-full h-40" role="img" aria-label="Smart home proximity diagram showing house, setting distance zone, person position, glowing LED, and buzzer sound waves">
-                    <defs>
-                      <radialGradient id="t4-iotAlertLedGlow" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stop-color="#f87171" stop-opacity="0.95" />
-                        <stop offset="60%" stop-color="#ef4444" stop-opacity="0.35" />
-                        <stop offset="100%" stop-color="#ef4444" stop-opacity="0" />
-                      </radialGradient>
-                    </defs>
-
-                    <rect x="14" y="20" width="142" height="114" rx="12" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5" />
-                    <polygon points="26,42 85,24 144,42" fill="#312e81" stroke="#a5b4fc" stroke-width="1.2" />
-                    <text x="85" y="58" text-anchor="middle" fill="#c7d2fe" font-size="9" font-weight="bold" font-family="JetBrains Mono">SMART HOME</text>
-                    <text id="t4-svgAlertHubMode" x="85" y="76" text-anchor="middle" fill="#f8fafc" font-size="8" font-family="JetBrains Mono">Mode: ARMED</text>
-                    <text id="t4-svgProximityReadout" x="85" y="94" text-anchor="middle" fill="#a5b4fc" font-size="8" font-family="JetBrains Mono">Person: 14m / Set: 8m</text>
-                    <text id="t4-svgZoneVerdict" x="85" y="114" text-anchor="middle" fill="#34d399" font-size="8" font-weight="bold" font-family="JetBrains Mono">OUTSIDE ZONE</text>
-
-                    <line id="t4-svgWireLed" x1="156" y1="48" x2="218" y2="48" stroke="#64748b" stroke-width="2.5" />
-                    <line id="t4-svgWireBuzzer" x1="156" y1="104" x2="218" y2="104" stroke="#64748b" stroke-width="2.5" />
-
-                    <rect id="t4-svgLedPanel" x="218" y="18" width="144" height="56" rx="10" fill="#0f172a" stroke="#475569" stroke-width="1.5" />
-                    <circle id="t4-svgAlertLedGlowCircle" cx="250" cy="46" r="20" fill="url(#t4-iotAlertLedGlow)" opacity="0" />
-                    <circle id="t4-svgAlertLedBulb" cx="250" cy="46" r="9.5" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
-                    <line x1="245" y1="55" x2="245" y2="66" stroke="#94a3b8" stroke-width="2" />
-                    <line x1="255" y1="55" x2="255" y2="66" stroke="#94a3b8" stroke-width="2" />
-                    <text x="312" y="42" text-anchor="middle" fill="#f8fafc" font-size="9" font-weight="bold" font-family="JetBrains Mono">PORCH LED</text>
-                    <text id="t4-svgAlertLedStatus" x="312" y="58" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-weight="bold" font-family="JetBrains Mono">OFF</text>
-
-                    <rect id="t4-svgBuzzerPanel" x="218" y="82" width="144" height="54" rx="10" fill="#0f172a" stroke="#475569" stroke-width="1.5" />
-                    <rect x="238" y="97" width="22" height="22" rx="5" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
-                    <circle cx="249" cy="108" r="3.5" fill="#0f172a" />
-                    <path id="t4-svgBuzzArc1" d="M 265 101 Q 272 108 265 115" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" opacity="0" />
-                    <path id="t4-svgBuzzArc2" d="M 271 96 Q 280 108 271 120" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" opacity="0" />
-                    <text x="318" y="106" text-anchor="middle" fill="#f8fafc" font-size="9" font-weight="bold" font-family="JetBrains Mono">BUZZER ALARM</text>
-                    <text id="t4-svgAlertBuzzerStatus" x="318" y="122" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-weight="bold" font-family="JetBrains Mono">SILENT</text>
-
-                    <rect x="380" y="20" width="166" height="114" rx="12" fill="#0f172a" stroke="#475569" stroke-width="1.5" />
-                    <text x="463" y="38" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-weight="bold" font-family="JetBrains Mono">PROXIMITY RADAR</text>
-                    <line x1="396" y1="86" x2="530" y2="86" stroke="#334155" stroke-width="3" stroke-linecap="round" />
-                    <line id="t4-svgThresholdMarker" x1="444" y1="68" x2="444" y2="96" stroke="#818cf8" stroke-width="2" stroke-dasharray="3,2" />
-                    <text id="t4-svgThresholdText" x="444" y="63" text-anchor="middle" fill="#a5b4fc" font-size="7.5" font-family="JetBrains Mono">Set:8m</text>
-                    <circle id="t4-svgPersonDot" cx="496" cy="86" r="7" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5" />
-                    <text id="t4-svgPersonMarkerLabel" x="496" y="103" text-anchor="middle" fill="#7dd3fc" font-size="7.5" font-weight="bold" font-family="JetBrains Mono">14m</text>
-                    <text id="t4-svgAlertDashState" x="463" y="122" text-anchor="middle" fill="#34d399" font-size="8.5" font-weight="bold" font-family="JetBrains Mono">NO TRIGGER</text>
-                  </svg>
-                </div>
-
-                <div id="t4-ledBuzzerIntLog" class="lg:col-span-5 p-4 rounded-2xl bg-slate-950 border border-slate-800 font-mono text-xs text-emerald-300 leading-relaxed whitespace-pre-line min-h-[120px]"></div>
-              </div>
-
-              <div class="flex items-center justify-end pt-1">
-                <button
-                  type="button"
-                  id="t4-smartHomeArmBtn"
-                  class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition"
-                >
-                  System: ARMED
-                </button>
               </div>
             </div>
           </div>
@@ -3322,253 +3177,141 @@ while True:
 
       let fanActive = true;
 
+      function isLab42RuleTriggered(temp, hum) {
+        const tempHigh = temp > 30;
+        const humOutOfRange = hum < 30 || hum > 60;
+        return {
+          tempHigh,
+          humOutOfRange,
+          anyTriggered: tempHigh || humOutOfRange
+        };
+      }
+
       function refreshDashboardWidgets(temp, hum, sourceNote) {
         shell.q('#t4-dashTempVal').textContent = `${temp}°C`;
         shell.q('#t4-dashHumVal').textContent = `${hum}%`;
 
+        const autoRule = shell.q('#t4-intAutoRuleChk').checked;
+        const ruleInfo = isLab42RuleTriggered(temp, hum);
+
+        const tempRuleEl = shell.q('#t4-dashTempRuleStatus');
+        if (tempRuleEl) {
+          tempRuleEl.textContent = ruleInfo.tempHigh ? '> 30°C (Triggered)' : '≤ 30°C (Normal)';
+          tempRuleEl.className = ruleInfo.tempHigh
+            ? 'text-[11px] font-mono text-rose-300 mt-0.5'
+            : 'text-[11px] font-mono text-emerald-300 mt-0.5';
+        }
+
+        const humRuleEl = shell.q('#t4-dashHumRuleStatus');
+        if (humRuleEl) {
+          if (hum < 30) {
+            humRuleEl.textContent = '< 30% (Triggered)';
+            humRuleEl.className = 'text-[11px] font-mono text-rose-300 mt-0.5';
+          } else if (hum > 60) {
+            humRuleEl.textContent = '> 60% (Triggered)';
+            humRuleEl.className = 'text-[11px] font-mono text-rose-300 mt-0.5';
+          } else {
+            humRuleEl.textContent = '30%–60% (Normal)';
+            humRuleEl.className = 'text-[11px] font-mono text-emerald-300 mt-0.5';
+          }
+        }
+
         const alertBadge = shell.q('#t4-dashAlertBadge');
-        if (temp >= 30) {
-          alertBadge.textContent = 'ALERT: HIGH TEMP';
-          alertBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30';
+        if (ruleInfo.anyTriggered) {
+          const reasons = [];
+          if (ruleInfo.tempHigh) reasons.push('TEMP > 30°C');
+          if (hum < 30) reasons.push('HUM < 30%');
+          if (hum > 60) reasons.push('HUM > 60%');
+          alertBadge.textContent = autoRule
+            ? `TRIGGER: ${reasons.join(' & ')}`
+            : `THRESHOLD BREACH (${reasons.join(' & ')}) • AUTO-TRIGGER OFF`;
+          alertBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30';
         } else {
-          alertBadge.textContent = 'STATUS: NORMAL';
+          alertBadge.textContent = autoRule
+            ? 'STATUS: NORMAL (≤ 30°C & 30–60%)'
+            : 'STATUS: NORMAL • AUTO-TRIGGER OFF';
           alertBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
         }
 
         const fanValEl = shell.q('#t4-dashFanVal');
-        fanValEl.textContent = fanActive ? 'ON (Active)' : 'OFF (Standby)';
+        fanValEl.textContent = fanActive
+          ? (autoRule && ruleInfo.anyTriggered ? 'ON (Auto-Triggered)' : 'ON (Manual/Active)')
+          : (autoRule ? 'OFF (Standby)' : 'OFF (Auto-Trigger Off)');
         fanValEl.className = fanActive ? 'text-sm font-extrabold text-emerald-300 mt-1' : 'text-sm font-extrabold text-slate-400 mt-1';
 
         shell.q('#t4-intEventStream').textContent =
-          `> [4.2.3 Integration] Payload {"temp":${temp},"hum":${hum},"fan":"${fanActive ? 'ON' : 'OFF'}"} synced.\n` +
-          `> [4.2.2 Dashboard] Updated gauges & fan status widget.\n` +
+          `> [4.2.3 Integration] Payload {"temp":${temp},"hum":${hum},"autoRule":${autoRule},"actuator":"${fanActive ? 'ON' : 'OFF'}"} synced.\n` +
+          `> [4.2.2 Dashboard] Live widgets updated immediately on input change.\n` +
           `> [4.2.1 Application] ${sourceNote}`;
       }
 
-      function pushTelemetryIntegration() {
-        shell.markSectionVisited('t4-sec-4-2');
-        const temp = Number(shell.q('#t4-intTempInput').value) || 25;
-        const hum = Number(shell.q('#t4-intHumidityInput').value) || 60;
+      function evaluateLab42Telemetry(temp, hum, originLabel) {
         const autoRule = shell.q('#t4-intAutoRuleChk').checked;
+        const ruleInfo = isLab42RuleTriggered(temp, hum);
 
-        let note = 'Telemetry recorded by IoT application.';
+        let note = `${originLabel}: Telemetry displayed on dashboard.`;
         if (autoRule) {
-          if (temp >= 30) {
+          if (ruleInfo.anyTriggered) {
             fanActive = true;
-            note = `Rule triggered (Temp ${temp}°C >= 30°C): Sent ON command to fan actuator.`;
+            const trigList = [];
+            if (ruleInfo.tempHigh) trigList.push(`Temp ${temp}°C > 30°C`);
+            if (hum < 30) trigList.push(`Humidity ${hum}% < 30%`);
+            if (hum > 60) trigList.push(`Humidity ${hum}% > 60%`);
+            note = `Auto-triggered actuator ON (${trigList.join(', ')}).`;
           } else {
             fanActive = false;
-            note = `Rule evaluated (Temp ${temp}°C < 30°C): Sent OFF command to fan actuator.`;
+            note = `Values within normal range (Temp ${temp}°C ≤ 30°C and Humidity ${hum}% between 30–60%): Actuator set OFF.`;
           }
+        } else {
+          note = `${originLabel}: Auto-trigger is UNCHECKED — threshold rules do not automatically switch the actuator.`;
         }
 
         refreshDashboardWidgets(temp, hum, note);
+      }
+
+      function handleLab42ManualTelemetryChange() {
+        shell.markSectionVisited('t4-sec-4-2');
+        const temp = Number(shell.q('#t4-intTempInput').value) || 25;
+        const hum = Number(shell.q('#t4-intHumidityInput').value) || 45;
+        evaluateLab42Telemetry(temp, hum, 'Live input changed');
+      }
+
+      function handleLab42AutoRuleToggle() {
+        shell.markSectionVisited('t4-sec-4-2');
+        const temp = Number(shell.q('#t4-intTempInput').value) || 25;
+        const hum = Number(shell.q('#t4-intHumidityInput').value) || 45;
+        const autoRule = shell.q('#t4-intAutoRuleChk').checked;
+
+        if (!autoRule) {
+          fanActive = false;
+          refreshDashboardWidgets(
+            temp,
+            hum,
+            'Auto-trigger unchecked: automatic threshold triggering disabled and actuator set OFF.'
+          );
+        } else {
+          evaluateLab42Telemetry(temp, hum, 'Auto-trigger enabled');
+        }
       }
 
       function toggleManualFanCommand() {
         shell.markSectionVisited('t4-sec-4-2');
         fanActive = !fanActive;
         const temp = Number(shell.q('#t4-intTempInput').value) || 25;
-        const hum = Number(shell.q('#t4-intHumidityInput').value) || 60;
+        const hum = Number(shell.q('#t4-intHumidityInput').value) || 45;
         refreshDashboardWidgets(
           temp,
           hum,
-          `Manual dashboard command sent: Fan set to ${fanActive ? 'ON' : 'OFF'}.`
+          `Manual dashboard override: Actuator set to ${fanActive ? 'ON' : 'OFF'}.`
         );
       }
 
-      if (shell.q('#t4-pushTelemetryBtn')) shell.q('#t4-pushTelemetryBtn').addEventListener('click', pushTelemetryIntegration);
+      if (shell.q('#t4-intTempInput')) shell.q('#t4-intTempInput').addEventListener('input', handleLab42ManualTelemetryChange);
+      if (shell.q('#t4-intHumidityInput')) shell.q('#t4-intHumidityInput').addEventListener('input', handleLab42ManualTelemetryChange);
+      if (shell.q('#t4-intAutoRuleChk')) shell.q('#t4-intAutoRuleChk').addEventListener('change', handleLab42AutoRuleToggle);
       if (shell.q('#t4-toggleFanBtn')) shell.q('#t4-toggleFanBtn').addEventListener('click', toggleManualFanCommand);
 
-      // Lab 4.2B Smart Home Proximity Distance LED & Buzzer Simulator
-      let smartHomeArmed = true;
-      let proximityThresholdMeters = 8;
-      let personDistanceMeters = 14;
-
-      function evaluateProximitySmartHome(eventNote, recordVisit = true) {
-        if (recordVisit) shell.markSectionVisited('t4-sec-4-2');
-
-        shell.q('#t4-proximityThresholdLabel').textContent = `${proximityThresholdMeters} m`;
-        shell.q('#t4-personDistanceLabel').textContent = `${personDistanceMeters} m`;
-
-        const actionMode = shell.q('#t4-proximityActuatorMode').value;
-        const isNearby = personDistanceMeters <= proximityThresholdMeters;
-        const shouldTrigger = smartHomeArmed && isNearby;
-
-        const alertLedOn = shouldTrigger && (actionMode === 'both' || actionMode === 'led');
-        const alertBuzzerOn = shouldTrigger && (actionMode === 'both' || actionMode === 'buzzer');
-
-        const zonePill = shell.q('#t4-proximityZoneStatusPill');
-        if (!smartHomeArmed) {
-          zonePill.textContent = 'SYSTEM: DISARMED';
-          zonePill.className = 'text-[11px] font-mono font-bold text-amber-700';
-        } else if (isNearby) {
-          zonePill.textContent = `ZONE: NEARBY (${personDistanceMeters}m ≤ ${proximityThresholdMeters}m)`;
-          zonePill.className = 'text-[11px] font-mono font-bold text-rose-700';
-        } else {
-          zonePill.textContent = `ZONE: OUTSIDE (${personDistanceMeters}m > ${proximityThresholdMeters}m)`;
-          zonePill.className = 'text-[11px] font-mono font-bold text-emerald-700';
-        }
-
-        const wireLed = shell.q('#t4-svgWireLed');
-        const wireBuzzer = shell.q('#t4-svgWireBuzzer');
-        const ledPanel = shell.q('#t4-svgLedPanel');
-        const buzzerPanel = shell.q('#t4-svgBuzzerPanel');
-        const ledGlow = shell.q('#t4-svgAlertLedGlowCircle');
-        const ledBulb = shell.q('#t4-svgAlertLedBulb');
-        const ledStatus = shell.q('#t4-svgAlertLedStatus');
-        const buzzArc1 = shell.q('#t4-svgBuzzArc1');
-        const buzzArc2 = shell.q('#t4-svgBuzzArc2');
-        const buzzerStatus = shell.q('#t4-svgAlertBuzzerStatus');
-        const hubMode = shell.q('#t4-svgAlertHubMode');
-        const readout = shell.q('#t4-svgProximityReadout');
-        const verdict = shell.q('#t4-svgZoneVerdict');
-        const dashState = shell.q('#t4-svgAlertDashState');
-
-        const thresholdMarker = shell.q('#t4-svgThresholdMarker');
-        const thresholdText = shell.q('#t4-svgThresholdText');
-        const personDot = shell.q('#t4-svgPersonDot');
-        const personLabel = shell.q('#t4-svgPersonMarkerLabel');
-
-        const clampDist = (d) => Math.min(25, Math.max(0, d));
-        const threshX = 398 + (clampDist(proximityThresholdMeters) / 25) * 130;
-        const personX = 398 + (clampDist(personDistanceMeters) / 25) * 130;
-
-        if (thresholdMarker && thresholdText) {
-          thresholdMarker.setAttribute('x1', String(threshX));
-          thresholdMarker.setAttribute('x2', String(threshX));
-          thresholdText.setAttribute('x', String(threshX));
-          thresholdText.textContent = `Set:${proximityThresholdMeters}m`;
-        }
-
-        if (personDot && personLabel) {
-          personDot.setAttribute('cx', String(personX));
-          personDot.setAttribute('fill', isNearby ? '#f87171' : '#38bdf8');
-          personLabel.setAttribute('x', String(personX));
-          personLabel.setAttribute('fill', isNearby ? '#fca5a5' : '#7dd3fc');
-          personLabel.textContent = `${personDistanceMeters}m`;
-        }
-
-        if (alertLedOn) {
-          wireLed.setAttribute('stroke', '#f87171');
-          ledPanel.setAttribute('stroke', '#f87171');
-          ledGlow.setAttribute('opacity', '1');
-          ledBulb.setAttribute('fill', '#ef4444');
-          ledBulb.setAttribute('stroke', '#fecaca');
-          ledStatus.setAttribute('fill', '#fca5a5');
-          ledStatus.textContent = 'ON (GLOWING)';
-        } else {
-          wireLed.setAttribute('stroke', '#64748b');
-          ledPanel.setAttribute('stroke', '#475569');
-          ledGlow.setAttribute('opacity', '0');
-          ledBulb.setAttribute('fill', '#334155');
-          ledBulb.setAttribute('stroke', '#94a3b8');
-          ledStatus.setAttribute('fill', '#94a3b8');
-          ledStatus.textContent = 'OFF';
-        }
-
-        if (alertBuzzerOn) {
-          wireBuzzer.setAttribute('stroke', '#fbbf24');
-          buzzerPanel.setAttribute('stroke', '#fbbf24');
-          buzzArc1.setAttribute('opacity', '1');
-          buzzArc2.setAttribute('opacity', '1');
-          buzzerStatus.setAttribute('fill', '#fde047');
-          buzzerStatus.textContent = 'ALARM ACTIVE';
-        } else {
-          wireBuzzer.setAttribute('stroke', '#64748b');
-          buzzerPanel.setAttribute('stroke', '#475569');
-          buzzArc1.setAttribute('opacity', '0');
-          buzzArc2.setAttribute('opacity', '0');
-          buzzerStatus.setAttribute('fill', '#94a3b8');
-          buzzerStatus.textContent = 'SILENT';
-        }
-
-        hubMode.textContent = `Mode: ${smartHomeArmed ? 'ARMED' : 'DISARMED'}`;
-        readout.textContent = `Person: ${personDistanceMeters}m / Set: ${proximityThresholdMeters}m`;
-
-        if (!smartHomeArmed) {
-          verdict.textContent = 'SYSTEM DISARMED';
-          verdict.setAttribute('fill', '#fbbf24');
-          dashState.textContent = 'MONITORING OFF';
-          dashState.setAttribute('fill', '#fbbf24');
-        } else if (isNearby) {
-          verdict.textContent = 'PERSON NEARBY!';
-          verdict.setAttribute('fill', '#f87171');
-          dashState.textContent = 'PROXIMITY TRIGGERED';
-          dashState.setAttribute('fill', '#f87171');
-        } else {
-          verdict.textContent = 'OUTSIDE ZONE';
-          verdict.setAttribute('fill', '#34d399');
-          dashState.textContent = 'NO TRIGGER';
-          dashState.setAttribute('fill', '#34d399');
-        }
-
-        shell.q('#t4-ledBuzzerIntLog').textContent =
-          `> [Event] ${eventNote}\n` +
-          `> [Rule Check] Person=${personDistanceMeters}m vs Setting=${proximityThresholdMeters}m | Armed=${smartHomeArmed ? 'YES' : 'NO'}\n` +
-          `> [Actuators] LED=${alertLedOn ? 'ON' : 'OFF'} | Buzzer=${alertBuzzerOn ? 'ON (ALARM)' : 'SILENT'}`;
-      }
-
-      if (shell.q('#t4-proximityThresholdRange')) {
-        shell.q('#t4-proximityThresholdRange').addEventListener('input', () => {
-          const val = Math.max(1, Number(shell.q('#t4-proximityThresholdRange').value) || 8);
-          proximityThresholdMeters = val;
-          shell.q('#t4-proximityThresholdNum').value = String(val);
-          evaluateProximitySmartHome('Setting distance updated.');
-        });
-      }
-
-      if (shell.q('#t4-proximityThresholdNum')) {
-        shell.q('#t4-proximityThresholdNum').addEventListener('input', () => {
-          const raw = Number(shell.q('#t4-proximityThresholdNum').value);
-          const val = Number.isFinite(raw) ? Math.min(100, Math.max(1, raw)) : 8;
-          proximityThresholdMeters = val;
-          shell.q('#t4-proximityThresholdRange').value = String(Math.min(20, val));
-          evaluateProximitySmartHome('Setting distance updated.');
-        });
-      }
-
-      if (shell.q('#t4-personDistanceRange')) {
-        shell.q('#t4-personDistanceRange').addEventListener('input', () => {
-          const val = Math.max(0, Number(shell.q('#t4-personDistanceRange').value) || 0);
-          personDistanceMeters = val;
-          shell.q('#t4-personDistanceNum').value = String(val);
-          evaluateProximitySmartHome('Person moved along yard path.');
-        });
-      }
-
-      if (shell.q('#t4-personDistanceNum')) {
-        shell.q('#t4-personDistanceNum').addEventListener('input', () => {
-          const raw = Number(shell.q('#t4-personDistanceNum').value);
-          const val = Number.isFinite(raw) ? Math.min(100, Math.max(0, raw)) : 10;
-          personDistanceMeters = val;
-          shell.q('#t4-personDistanceRange').value = String(Math.min(25, val));
-          evaluateProximitySmartHome('Person distance updated.');
-        });
-      }
-
-      if (shell.q('#t4-proximityActuatorMode')) {
-        shell.q('#t4-proximityActuatorMode').addEventListener('change', () => {
-          evaluateProximitySmartHome('Action mode updated.');
-        });
-      }
-
-      if (shell.q('#t4-smartHomeArmBtn')) {
-        shell.q('#t4-smartHomeArmBtn').addEventListener('click', () => {
-          smartHomeArmed = !smartHomeArmed;
-          const btn = shell.q('#t4-smartHomeArmBtn');
-          btn.textContent = smartHomeArmed ? 'System: ARMED' : 'System: DISARMED';
-          btn.className = smartHomeArmed
-            ? 'px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition'
-            : 'px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition';
-          evaluateProximitySmartHome(
-            smartHomeArmed ? 'Smart home proximity monitoring ARMED.' : 'Smart home proximity monitoring DISARMED.'
-          );
-        });
-      }
-
-      refreshDashboardWidgets(31, 68, 'Initial telemetry loaded; fan active due to high temperature threshold.');
-      evaluateProximitySmartHome('Smart home proximity monitor initialized.', false);
+      refreshDashboardWidgets(31, 68, 'Initial telemetry loaded; actuator triggered by Temp > 30°C and Humidity > 60%.');
 
       STM31713Controller.register('t4', {
         setMobileMenu: shell.setMobileMenu,
